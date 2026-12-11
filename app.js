@@ -16,6 +16,17 @@
   const applyFont = () => { document.documentElement.style.fontSize = SLOVA[st.slova] || SLOVA.n; };
   applyFont();
 
+  // ───────── instalacija
+  let installEvt = null;
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const onHome = () => !location.hash || location.hash === '#/' || location.hash === '#';
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); installEvt = e;
+    if (onHome()) { const y = window.scrollY; renderHome(); window.scrollTo(0, y); }
+  });
+  window.addEventListener('appinstalled', () => { installEvt = null; if (onHome()) renderHome(); });
+
   // ───────── govor
   let frVoice = null;
   const pickVoice = () => {
@@ -75,6 +86,11 @@
     else h += `<button class="btn" data-go="#/mix">Sve lekcije savladane! 🎉<small>Miješano ponavljanje</small></button>`;
     if (gN) h += `<button class="btn soft" data-go="#/greske">Ponovi greške (${gN})</button>`;
     if (anyDone && next) h += `<button class="btn ghost" data-go="#/mix">Miješano ponavljanje</button>`;
+    if (!isStandalone()) {
+      if (installEvt) h += `<button class="btn inst" id="install">📲 Instaliraj aplikaciju<small>Dodaj Pas à pas na početni zaslon</small></button>`;
+      else if (isIOS() && !st.iosSkriven) h += `<div class="inst-ios"><button class="x" id="iosx" aria-label="Zatvori">✕</button>
+        <b>📲 Instaliraj aplikaciju</b><br>U Safariju dodirni <b>Dijeli</b> (kvadrat sa strelicom ⬆) pa <b>Dodaj na početni zaslon</b>.</div>`;
+    }
 
     RAZINE.forEach((r) => {
       h += `<h2 class="lvl">${r.naziv}</h2>`;
@@ -109,6 +125,15 @@
       if (seg.dataset.set === 'brzina') say('Bonjour ! Ça va ?');
       const y = window.scrollY; renderHome(); window.scrollTo(0, y);
     }));
+    const ib = document.getElementById('install');
+    if (ib) ib.onclick = async () => {
+      if (!installEvt) return;
+      installEvt.prompt();
+      try { await installEvt.userChoice; } catch {}
+      installEvt = null; renderHome();
+    };
+    const ix = document.getElementById('iosx');
+    if (ix) ix.onclick = () => { st.iosSkriven = true; save(); renderHome(); };
     document.getElementById('reset').onclick = () => {
       if (confirm('Obrisati sav napredak i krenuti ispočetka?')) { st = Object.assign(load(), { rez: {}, greske: [] }); save(); renderHome(); }
     };

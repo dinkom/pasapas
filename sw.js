@@ -1,6 +1,6 @@
 // Pas à pas — service worker
 // Kod svake nove verzije podigni VERSION; aplikacija se sama osvježi.
-const VERSION = 'pasapas-v1';
+const VERSION = 'pasapas-v2';
 const FILES = [
   './',
   './index.html',

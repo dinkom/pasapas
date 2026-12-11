@@ -154,3 +154,8 @@ h2.lvl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; c
 .res h1 { margin: 0.6rem 0 0.2rem; font-size: 1.6rem; }
 .res p { color: var(--muted); margin: 0 0 1.6rem; }
 .empty { text-align: center; color: var(--muted); padding: 2rem 0; }
+
+/* Instalacija */
+.btn.inst { background: var(--green); }
+.inst-ios { position: relative; background: var(--green-soft); border: 1px solid #C9E6D3; border-radius: 0.9rem; padding: 0.8rem 2.4rem 0.8rem 0.9rem; margin: 0.6rem 0; font-size: 0.95rem; }
+.inst-ios .x { position: absolute; top: 0.35rem; right: 0.4rem; color: var(--muted); padding: 0.3rem 0.5rem; }
